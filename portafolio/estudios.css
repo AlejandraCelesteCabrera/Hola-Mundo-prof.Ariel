@@ -1,16 +1,58 @@
- .estudios{
-    display: flex;
-    justify-content: center;
-    padding: 2rem;
-    color: aliceblue;
+.lista-estudios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;
 }
-.container-estudios{
-    width: 100%;
-    padding: 2rem;
-    margin-top: 5rem;
-    line-height: 2.5rem;
-    font-size: large;
-    margin: 7rem;
+.estudio-item{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:1rem;
+  background:var(--fondo);
+  border:1px solid var(--borde);
+  border-radius:10px;
+}
+.estudio-item p{ margin:0; color:var(--texto-suave); }
+
+/* Cada logo ocupa una caja de tamaño fijo: cambiá --logo para agrandar/achicar */
+.estudio-item img{
+  --logo:72px;
+  flex:none;
+  width:var(--logo);
+  height:var(--logo);
+  object-fit:contain;
+  background:#fff;
+  border-radius:8px;
+  padding:6px;
+}
+
+/* Tamaño de los logos (funciona también si están sueltos dentro del h3).
+   Cambiá este número para agrandar o achicar ambos a la vez. */
+.logo-utn,.logo-ami{
+  display:block;
+  width:50px;
+  max-width:100%;
+  height:auto;
+  margin:.5rem 0;
+  border-radius:8px;
+}
+.estudio-item .logo-utn,.estudio-item .logo-ami{
+    width:72px;
+     height:72px;
+     margin:0;
+   }
+/* En celulares */
+@media (max-width: 767px) {
+  .container-estudios-section {
+    max-width: 180px; /* Tamaño más chico para pantallas pequeñas */
+  }
+}
+
+/* En escritorio */
+@media (min-width: 768px) {
+  .container-estudios-section {
+    max-width: 250px;
+  }
 }
 
 /*Celular(pantalla pequeña, hasta 767px)*/

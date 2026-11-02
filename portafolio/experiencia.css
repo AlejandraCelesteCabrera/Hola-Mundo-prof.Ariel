@@ -1,17 +1,7 @@
-.experiencia{
-    display: flex;
-    justify-content: center;
-    padding: 2rem;
-    color: aliceblue;
-}
-.container-experiencia{
-    width: 100%;
-    padding: 2rem;
-    margin-top: 5rem;
-    line-height: 2.5rem;
-    font-size: large;
-    margin: 7rem;
-}
+.container-experiencia p{ margin:.25rem 0 1rem; max-width:70ch; }
+.container-experiencia ul{ margin:0; padding-left:1.25rem; max-width:70ch; }
+.container-experiencia li{ margin-bottom:.5rem; }
+.periodo{ color:var(--texto-suave); font-size:.95rem; margin:0 0 .75rem; }
 
 /*Celular(pantalla pequeña, hasta 767px)*/
 @media (max-width: 767px){

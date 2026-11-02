@@ -1,58 +1,51 @@
-.proyectos{
-    width: 80%;
-    padding: 1rem;
-    background: var(--fondo-proyecto);
-}
-/*Esta es el contenedor general que engloba a los proyectos*/
 .galeria-proyectos{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1 rem;
-    justify-content: center;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); /* se adapta solo: 2, 1 columnas... */
+  gap:1.5rem;
 }
-/*Como es el contenedor del proyecto en general*/
 .proyecto{
-    background-color: rgb(53,52,52,52);
-    border: 1 px solid #ddd;
-    border-radius: 5px;
-    padding: 15px;
-    width: calc(33%-40%); /*Ajustar el ancho segun la calidad de proyectos a mostrar*/
-    box-shadow: 0 2px 5px rgba(0,0,0,0,1);
-    text-align: center;
+  display:flex;
+  flex-direction:column;
+  padding:1rem;
+  background:var(--fondo);
+  border:1px solid var(--borde);
+  border-radius:10px;
+  transition:transform .3s ease, box-shadow .3s ease;
 }
-/*Imagenes del proyecto*/
+.proyecto:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 22px rgba(0,0,0,.4);
+}
+.proyecto h3{ font-size:1.2rem; }
+.proyecto p{ margin:0 0 1rem; color:var(--texto-suave); font-size:.95rem; }
 .proyecto img{
-    width: 100%;
-    height: auto;
-    border-radius: 5px;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  border-radius:8px;
+  margin-top:auto;
 }
-/*Titulo del proyecto*/
-.proyecto h3{
-    margin-top: 10px;
-    font-size: 1.2 rem;
+.enlaces{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.enlaces a{
+  padding:.4rem .9rem;
+  background:var(--morado);
+  border:1px solid var(--borde);
+  border-radius:6px;
+  color:var(--texto);
+  transition:background .25s;
 }
-/*Descripcion del proyecto*/
-.proyecto p{
-    margin: 10px 0;    
-}
-/*Botones enlace ancor*/
-.proyecto a{
-    display: inline-block;
-    margin-top: 10px;
-    padding: 10px 15px;
-    background-color: blue;
-    color: #ddd;
-    border-radius: 5px;
-}
-/*Botones del proyecto*/
-.proyecto a:hover{
-    background-color: blue;
-}
+.enlaces a:hover,.enlaces a:focus-visible{ background:var(--borde); outline:none; }
+
+
 
 /*Media queries para hacerlo reponsivo Celular*/
 @media (max-width: 767px){
     .proyecto{
         width: calc(100% - 40%);
+    }
+    .proyecto-img{
+        width: 100%;
+        height: auto;
     }
 }
 /*Media queries para hacerlo reponsivo Tablet*/
@@ -60,10 +53,18 @@
     .proyecto {
         width: calc(50%- 40%);
     }
+    .proyecto-img{
+        width: 100%;
+        height: auto;
+    }
 }
 /*Media queries para hacerlo reponsivo Desktop*/
 @media ( min-width: 1024px){
     .proyecto{
         width: calc(33% - -40%);
     }    
+    .proyecto-img{
+        width: 100%;
+        height: auto;
+    }
 }

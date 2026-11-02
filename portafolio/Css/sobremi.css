@@ -1,27 +1,29 @@
-.sobremi{
-    display: flex;
-    justify-content: center;
-}
 .container-sobremi{
-    display: flex;
-    width: 50%; /*ancho*/
-    padding: 2rem;
-    margin-top: 5rem;
-    line-height: 2.5rem;
-    font-size: large; /*tamaño de la fuente*/
-    color: azure;
-    gap: 5rem;
-    align-items: center;
-
+  display:flex;
+  align-items:center;
+  gap:2.5rem;
 }
-/*tamaño y  diseño de la foto*/
 .img-perfil{
-    border-radius: 50%;
-    display: flex;
-    width:  200px;
-    height: 200px;
-
+  flex:none;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--borde);
 }
+.presentacion{
+  margin:0;
+  font-size:1.15rem;
+  max-width:60ch;
+}
+
+@media (max-width:767px){
+  .container-sobremi{ flex-direction:column; text-align:center; gap:1.5rem; }
+  .img-perfil{ width:180px; height:180px; }
+  .presentacion{ font-size:1rem; }
+}
+
+
 
 /*Celular(pantalla pequeña, hasta 767px)*/
 @media (max-width: 767px){

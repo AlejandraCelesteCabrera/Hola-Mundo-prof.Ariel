@@ -1,17 +1,69 @@
 .contacto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 0 auto;
     margin-top: 5rem;
-    padding: 1rem;
+    padding: 20px 0;
     background-color: center;
     width: fit-content;
 }
 
 .contacto h2 {
     margin-bottom: 20px;
+    text-align: center;
 }
 
 iframe {
+    max-width: 640px;
     border: none;
-    width: 85vw;
+    width: 100%;
     height: 20rem;
 }
 
+/*Celular(pantalla pequeña, hasta 767px)*/
+@media (max-width: 767px){
+    .contacto {
+        gap: 1rem;
+        padding: 10px;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    .iframe{
+        width: 100%;
+        height: 900px;
+    }
+    
+}
+/*Tableta 8pantalla medianas 768px y 1023px)*/
+@media(min-width: 768px) and (max-width: 1023px){
+    .contacto{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        justify-content: center;
+    }
+    .iframe{
+        width: 80%;
+        max-width: 640;
+        height: 800px;
+    }
+
+}
+
+/*Escritorio(pantalla , ancha,1024px y superiores*/
+@media (min-width: 1024px) {
+    .contacto{
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        justify-content: center;
+        gap: 3rem;
+        justify-content: flex-end;
+        margin: 0 3rem;
+    }   
+   
+}

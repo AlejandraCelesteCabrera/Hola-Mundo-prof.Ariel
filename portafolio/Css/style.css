@@ -1,115 +1,122 @@
-/*Definiendo variable color en Css*/
-:root {
- --body-bg-color:#423b3b;
- --text-color:rgb(219, 222, 221);
- --colorh1-color:rgb(247, 217, 243);
- --fondo-proyecto: black;
-}
-/*APLICANDO VARIABLES EN EL ROOT AL BODY DE NUESTRA WEB*/
-/*Reemplaze el body con el uso de variables css*/
-body {
-    background: var(--body-bg-color);
-    color: var(--text-color);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* ===== Variables: todos los colores en un solo lugar ===== */
+:root{
+  --fondo:#2a2540;
+  --superficie:#363052;
+  --borde:#6b63a1;
+  --acento:#c9a7ff;
+  --morado:#2b1457;
+  --texto:#ece9f7;
+  --texto-suave:#b9b3d1;
 }
 
-h1, h2 {
-    color: var(--colorh1-color);
-}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:2rem; }
 
-a{
-    text-decoration: none;
-    color:rgb(91, 35, 67);
-}
 body{
-    display: flex;
-    flex-direction: column;
-    background: rgb(43, 42, 59); 
-    color: rgb(13, 106, 245);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin:0;
+  padding:0 1.25rem;
+  background:var(--fondo);
+  color:var(--texto);
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  line-height:1.7;
 }
-/*Título del header*/
+
+a{ color:var(--acento); text-decoration:none; }
+
+/* ===== Cabecera ===== */
+header{
+  max-width:1000px;
+  margin:1.5rem auto 0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+
+/* El nombre se "escribe" una sola vez al cargar la página */
 .titulo{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    margin: 2rem;
+  margin:0;
+  padding:.75rem 1.25rem;
+  background:var(--morado);
+  border-radius:8px;
+  font-size:clamp(1.3rem,4vw,1.9rem);
+  border-right:3px solid var(--acento);
+  animation:escribir 2.5s steps(25,end) both, cursor .75s step-end 4 forwards;
 }
-/*Barra de navegación*/
+@keyframes escribir{
+  from{ clip-path:inset(0 100% 0 0); }
+  to{ clip-path:inset(0 0 0 0); }
+}
+@keyframes cursor{
+  50%{ border-color:transparent; }
+  100%{ border-color:transparent; }
+}
+
+/* ===== Navegación ===== */
 .navegation{
-    display: flex;
-    justify-content: flex-end;
-    gap: 3rem;
-    list-style: none;
-    justify-content: flex-end;
-    margin: 0 3rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
 }
-/* Estilo de los enlaces de la barra de navegacion*/
-a{
-    text-decoration: none;
-    color:rgb(91, 35, 67);
+.navegation a{
+  display:block;
+  padding:.5rem 1rem;
+  background:var(--morado);
+  border:1px solid var(--borde);
+  border-radius:.5rem;
+  color:var(--texto);
+  transition:background .25s, transform .25s;
 }
-
-/*Enlaces de la barra de navegacion configurados como si fueran botones*/
-
-.navegation li{
-    font-size: 1rem;
-    width: 100px;
-    text-align: center;
-    padding: 0.5rem;
-    border-radius: 0.5rem;
-    background: #322772;
-    box-shadow: 0 0 0.5rem rgba(rgb(37, 26, 48), rgb(25, 62, 75), rgb(5, 5, 24), alpha);
-}
-/* Estilo de los enlaces de la barra de navegation*/
-a{
-     text-decoration: none;
-    color:rgb(215, 211, 211);
+.navegation a:hover,
+.navegation a:focus-visible{
+  background:var(--borde);
+  transform:translateY(-2px);
+  outline:none;
 }
 
-/* Todo lo que contiene el main*/
-.main-container{
-    display: flex;
-    flex-direction: column;
+/* ===== Tarjeta común: todas las secciones quedan "encuadradas" ===== */
+.main-container{ max-width:1000px; margin:0 auto; }
+
+.sobremi,.experiencia,.estudios,.proyectos,.contacto{
+  margin:2rem 0;
+  padding:2rem;
+  background:var(--superficie);
+  border:1px solid var(--borde);
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  animation:aparecer .8s ease-out both;
+}
+@keyframes aparecer{
+  from{ opacity:0; transform:translateY(24px); }
+  to{ opacity:1; transform:none; }
 }
 
-
-/*Media Queries agrupadas*/
-
-/*Celular(pantalla pequeña, hasta 767px)*/
-@media (max-width: 767px){
-    .titulo{
-        justify-content: center;
-    }
-    .navegation{
-        flex-direction: column;
-        gap: 1rem;
-        align-items: center;
-    }
-    
+/* Título de cada sección */
+h2{
+  display:inline-block;
+  margin:0 0 1.25rem;
+  padding:.4rem 1rem;
+  background:var(--borde);
+  color:#fff;
+  border-radius:6px;
+  font-size:1.4rem;
 }
-/*Tableta 8pantalla medianas 768px y 1023px)*/
-@media(min-width: 768px) and (max-width: 1023px){
-    .titulo{
-        justify-content: center;
-    }
-    .navegation{
-        gap: 2rem;
-        justify-content: center;
-    }
+h3{ margin:0 0 .5rem; color:var(--acento); }
 
+/* Respeta a quien desactiva animaciones en su dispositivo */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+  html{ scroll-behavior:auto; }
 }
 
-/*Escritorio(pantalla , ancha,1024px y superiores*/
-@media (min-width: 1024px) {
-    .titulo{
-        justify-content: center;
-    }
-    .navegation{
-        gap: 3rem;
-        justify-content: flex-end;
-        margin: 0 3rem;
-    }   
-   
+/* Celular */
+@media (max-width:767px){
+  body{ padding:0 .75rem; }
+  header{ justify-content:center; }
+  .navegation{ justify-content:center; }
+  .sobremi,.experiencia,.estudios,.proyectos,.contacto{ padding:1.25rem; }
 }

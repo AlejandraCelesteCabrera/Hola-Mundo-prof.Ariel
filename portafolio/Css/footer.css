@@ -1,71 +1,38 @@
-footer {
-    background-color: black;
-    color: aliceblue;
-    padding: 20px 0;
-    text-align: center;
+footer{
+  max-width:1000px;
+  margin:2rem auto 1.5rem;
+  padding:1.25rem;
+  background:#000;
+  color:var(--texto);
+  border-radius:12px;
 }
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.footer-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.75rem;
+  text-align:center;
 }
-
-.footer-info {
-    margin-bottom: 10px;
+.footer-info p{ margin:0; font-size:.9rem; }
+.footer-social{ display:flex; gap:.8rem; }
+.footer-social a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:beige;
+  transition:background .3s, transform .3s;
 }
+.footer-social a:hover{ background:#aaa; transform:translateY(-3px); }
+.footer-social svg{ width:22px; height:22px; }
 
-.footer-social {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
+@media (min-width:768px){
+  .footer-container{ flex-direction:row; justify-content:space-between; text-align:left; }
 }
-
-.footer-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: beige;
-    transition: background-color 0.3s;
-}
-
-.footer-social a:hover {
-    background-color: #777;
-}
-
-.footer-social svg {
-    width: 24px;
-    height: 24px;
-    fill: #afff;
-}
-
-/*Estilos reponsivo para pantallas de tamaño tablet y menores*/
-@media (max-width:768px){
-    .footer-container{
-        flex-direction: column; /*Mantener los elementos en una columna*/
-        align-items: center;/*Centrar los elementos horizontal,mente*/
-    }
-    .footer-social {
-        flex-wrap: wrap; /*Permitir que los iconos se envuelvan en multiples filas si es necesario*/
-        gap: 10px;/*Espacio entre los iconos*/
-    }
-    .footer-social a {
-        width: 35px;/*Reducir el ancho del bóton*/
-        height: 35px;/*Reducir la altura del icono*/
-    }
-    .footer-social svg {
-        width: 20px;/*Reducir el ancho del icono*/
-        height: 20px;/*Reducir la altura del icono*/
-    }
-}
-
 /*Estilps resposinvos para pantallas de tamaño movil*/
-@media(max-width: 40px){
+@media(max-width: 480px){
     .footer {
         padding: 15px 0; /*Reducir el espcaio interno arriba y abajo*/
     }
