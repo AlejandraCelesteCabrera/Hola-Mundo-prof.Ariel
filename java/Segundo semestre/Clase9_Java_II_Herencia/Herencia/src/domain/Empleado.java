@@ -6,10 +6,17 @@ public class Empleado extends Persona {
    private double sueldo;
    private static int contadorEmpleados; //incrementar
    
-   //Constructor
+   //Constructores
+   
+   public Empleado(){
+       this.idEmpleado = ++Empleado.contadorEmpleados;
+   }
+   
     public Empleado(String nombre, double sueldo) {
-        super(nombre);
-        this.idEmpleado = ++contadorEmpleados;
+        // super(nombre);
+       // this.idEmpleado = ++contadorEmpleados;
+        this();
+        this.nombre = nombre;
         this.sueldo = sueldo;
     }
 
